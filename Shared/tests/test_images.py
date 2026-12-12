@@ -161,7 +161,7 @@ class ImageTests(unittest.TestCase):
         self.assertEqual(report["skill"]["session_discovery"], "not_verified_by_script")
         for directory in environment.REQUIRED_DIRECTORIES:
             (self.root / directory).mkdir(parents=True, exist_ok=True)
-        skill = self.root / ".agents/skills/enhanced-imagegen/SKILL.md"
+        skill = self.root / ".agents/skills/imagegen-route/SKILL.md"
         skill.parent.mkdir(parents=True)
         skill.write_text("test", encoding="utf-8")
         report = environment.inspect_environment(self.root)

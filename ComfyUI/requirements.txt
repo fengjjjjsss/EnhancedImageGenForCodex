@@ -1,1 +1,0 @@
-# Uses Python standard library only for HTTP generation; optional Shared requirements for assets.

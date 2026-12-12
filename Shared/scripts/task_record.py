@@ -96,7 +96,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest='command', required=True)
     create = sub.add_parser('create', help='生成 UUID 与 prepared YAML 记录')
     create.add_argument('--request', required=True)
-    create.add_argument('--route', choices=['imagegen', 'comfyui', 'shared'])
+    create.add_argument('--route', choices=['imagegen', 'shared'])
     check = sub.add_parser('validate', help='校验记录内容、引用和实际输出文件')
     check.add_argument('record', type=Path)
     args = parser.parse_args(argv)
@@ -106,7 +106,7 @@ def main(argv=None):
             data = yaml.safe_load((root / 'templates/generation_record.yaml').read_text(encoding='utf-8'))
             data.update(task_id=str(uuid.uuid4()), created_at=datetime.now(timezone.utc).isoformat(), request=args.request)
             validate(data, root)
-            route = {'imagegen': 'ImageGen', 'comfyui': 'ComfyUI', 'shared': 'Shared'}.get(args.route)
+            route = {'imagegen': 'ImageGen', 'shared': 'Shared'}.get(args.route)
             if route:
                 data['route'] = args.route
             path = root / (route or '.') / 'outputs/records' / (data['task_id'] + '.yaml')

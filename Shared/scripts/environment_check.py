@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 
-REQUIRED_DIRECTORIES = ("assets/characters", "assets/styles", "assets/poses", "workflows", "templates", "scripts", "docs", "tests/cases", "tests/results", "outputs/drafts", "outputs/approved", "outputs/records")
+REQUIRED_DIRECTORIES = ("assets/characters", "assets/styles", "assets/poses", "Shared/assets/structures", "templates", "Shared/scripts", "ImageGen/scripts", "ImageGen/docs")
 
 
 def inspect_environment(root):
@@ -18,7 +18,7 @@ def inspect_environment(root):
         except importlib.metadata.PackageNotFoundError:
             dependencies[distribution] = {"available": False, "version": None}
     directories = {name: (root / name).is_dir() for name in REQUIRED_DIRECTORIES}
-    skill_path = root / ".agents/skills/enhanced-imagegen/SKILL.md"
+    skill_path = root / ".agents/skills/imagegen-route/SKILL.md"
     skill = {"path": str(skill_path), "file_exists": skill_path.is_file(), "session_discovery": "not_verified_by_script", "note": "文件存在不证明当前会话已发现或加载 Skill；需由 Codex 会话验证。"}
     return {"python": {"version": platform.python_version(), "executable": sys.executable}, "platform": platform.platform(), "project_root": str(root), "dependencies": dependencies, "directories": directories, "skill": skill, "imagegen": {"status": "requires_session_verification", "note": "脚本无法检测内置 ImageGen 工具、调用权限或生成成功；仅 Codex 会话可核实，不读取 API 密钥。"}, "ok": all(item["available"] for item in dependencies.values()) and all(directories.values()) and skill["file_exists"]}
 

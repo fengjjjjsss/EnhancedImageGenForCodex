@@ -1,6 +1,6 @@
 ---
 name: chatgpt-web-route
-description: 通过正常登录的 ChatGPT 网页生成或连续修改图片，复用本工程 Hero、Style、Pose、Composition 参考，并下载原图回收到 ChatGPTWeb。与内置 ImageGen、ComfyUI 分开选择。
+description: 通过正常登录的 ChatGPT 网页生成或连续修改图片，复用本工程 Hero、Style、Pose、Composition 参考，并下载原图回收到 ChatGPTWeb。作为 ImageGen 默认渲染终端。
 ---
 
 # ChatGPT Web 路线

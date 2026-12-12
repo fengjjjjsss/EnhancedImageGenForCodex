@@ -13,8 +13,8 @@
 reference 项包含 `path`、`purpose`、整数 `priority`（数值越小越优先）、`approved: true`；只收经用户确认的图，不把候选图标为正式参考。每次选图还应结合用途，不能仅按优先级盲选。
 
 character 的 immutable_traits 是身份约束；mutable_traits 明确可以改动的部分。clothing/accessories 表示默认服饰，任务覆盖时不要改变身份。default_style 为 style ID 或 null，不将 style 强制绑定角色。
-style 不要求后端参数。原 backend.checkpoint/loras/parameters 已迁到 ComfyUI/config/legacy_style_backends.json；旧 profile 带此可选字段仍可读取，共享层忽略它。
-pose 的左右手脚均为角色自身左右；body_direction/head_direction 描述相对镜头方向。camera/framing 描述镜头与画面位置，画面左侧请明确写“画面左侧”。原 extensions 后端预留已迁到 ComfyUI/config/legacy_pose_extensions.json，不再是 Shared 必填字段；未来通用几何/骨架资产用中立格式记录，执行参数由对应路线管理。
+style 不要求后端参数。
+pose 的左右手脚均为角色自身左右；body_direction/head_direction 描述相对镜头方向。camera/framing 描述镜头与画面位置，画面左侧请明确写“画面左侧”。
 
 首次导入：先注册 ID → 填 profile → 将自己拥有且确认的图复制到对应 references 子目录 → 增加带用途与优先级的 references → 校验。不要在未提供图片时填虚假引用。
 

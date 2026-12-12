@@ -1,9 +1,0 @@
-{
-  "4": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "Illustrious-XL-v1.0.safetensors"}},
-  "5": {"class_type": "EmptyLatentImage", "inputs": {"width": 1024, "height": 1024, "batch_size": 1}},
-  "6": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["4", 1], "text": "masterpiece, best quality, anime illustration, full body, solo, adult woman, slender, pale skin, pointed ears, red branching horns, long dark green hair, straight bangs, teal inner hair, red side locks, green gold eyes, white sleeveless blouse, bronze geometric chest ornament, green long skirt, dark corset, black long boots, long gloves, standing upright, relaxed arms at sides, both hands visible, both feet visible, plain light background"}},
-  "7": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["4", 1], "text": "low quality, blurry, cropped, extra limbs, missing limbs, extra fingers, fused fingers, text, watermark"}},
-  "3": {"class_type": "KSampler", "inputs": {"model": ["4", 0], "positive": ["6", 0], "negative": ["7", 0], "latent_image": ["5", 0], "seed": 20261208, "steps": 24, "cfg": 5.0, "sampler_name": "euler", "scheduler": "normal", "denoise": 1.0}},
-  "8": {"class_type": "VAEDecode", "inputs": {"samples": ["3", 0], "vae": ["4", 2]}},
-  "9": {"class_type": "SaveImage", "inputs": {"images": ["8", 0], "filename_prefix": "v02a_standing_smoke"}}
-}

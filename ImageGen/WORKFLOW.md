@@ -1,4 +1,6 @@
-# ImageGen · I-V0.2 构建阶段
+# 显式选择 Codex 内置 ImageGen 时的流程
+
+日常使用请从[根目录说明](../README.md)开始。以下实验入口需要对应的本地库。
 
 当前日常入口：先读[简单需求构图工作流](docs/COMPOSITION_WORKFLOW.md)。需求简略时Agent自主构思，先查身份／画风／动作／物种骨架；已有模板prepare-daily，无组合模板prepare-composition。只有用户明确文字基线可跳过结构，工具缺失不静默降级。后文历史入口不取代此约定。
 
@@ -11,7 +13,7 @@
 三类参考输入请先读 [约定与命令](docs/REFERENCE_INPUTS_I_V02.md)，构建证据及未验收项见 [报告](docs/I_V02_BUILD_REPORT.md)。新入口准备角色/画风/结构职责后，仍由会话内置ImageGen真实生成。编辑原图继续使用下列既有局部编辑工作流。
 
 # ImageGen · I-V0.1
-入口 `.agents/skills/imagegen-route/SKILL.md`。生成式操作只调用会话内置 ImageGen。无需 ComfyUI、GPU、本地权重、API Key 或本地扩散依赖。
+入口 `.agents/skills/imagegen-route/SKILL.md`。生成式操作只调用会话内置 ImageGen。无需GPU、本地权重、API Key 或本地扩散依赖。
 1. 使用 Shared 注册/读取主体、画风和姿势；pending 条目只采用明确记录的文字约束或实验候选，不冒充正式参考。
 2. `ImageGen/scripts/task_record.py create --request "完整需求"`，任务记录在 ImageGen/outputs/records。
 3. 先查看本地输入，再按真实工具 schema 独立传图，区分身份、画风、姿势和编辑目标。按 `prompt_template.md` 记录完整提示词，不把路径当图像输入。

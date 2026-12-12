@@ -1,6 +1,8 @@
 # 全新对话启动约定
 
-适用于附着本项目目录的新 Codex 对话。三个入口 `$enhanced-imagegen`、`$chatgpt-web-route`、`$chatgpt-imagegen` 都启动下述完整流程，而不依赖旧对话记忆。原生 `$imagegen-route` 和 `$comfyui-route` 保留为显式后端选择；“ImageGen2.6 / Chat 中 ImageGen”指网页路线，不等同于“Codex 内置”。
+适用于附着本项目目录的新 Codex 对话。三个入口 `$enhanced-imagegen`、`$chatgpt-web-route`、`$chatgpt-imagegen` 都启动下述完整流程，而不依赖旧对话记忆。原生 `$imagegen-route` 保留为显式后端选择；“ImageGen2.6 / Chat 中 ImageGen”指网页路线，不等同于“Codex 内置”。
+
+新安装若只有初始化的空骨架目录，按根目录 README 的普通三参考流程运行。下列专属骨架清单、预设和历史数量仅适用于已装对应本地库的工作区。
 
 ## 从磁盘恢复上下文
 
@@ -52,6 +54,6 @@ Codex负责建模、骨架姿势、相机和构图；网页只负责最终图像
 
 ## 本机安装与换机区别
 
-本机新对话读取现有 `.agents/skills/chatgpt-imagegen`，不需重新安装或获取旧对话。该上游本地副本因许可未明被Git忽略，**新克隆/换机**需要按 ChatGPTWeb/README.md 的固定提交安装并保留本工程适配；不能把“换机缺安装”混同于“同工程新对话不支持”。当前工程入口和本文件属于持久文件，不是聊天备注。平台未提供浏览器工具时不能靠Skill文件自行创造工具权限。
+本机新对话读取现有 `.agents/skills/chatgpt-imagegen`，不需重新安装或获取旧对话。该上游本地副本因许可未明被Git忽略，**新克隆/换机**需要按 README.md 的固定提交安装并保留本工程适配；不能把“换机缺安装”混同于“同工程新对话不支持”。当前工程入口和本文件属于持久文件，不是聊天备注。平台未提供浏览器工具时不能靠Skill文件自行创造工具权限。
 
 冷启动验收见 [NEW_CHAT_ACCEPTANCE](../tests/results/NEW_CHAT_ACCEPTANCE.md) 及其中的独立报告；真实网页生成的既有证据见 [GREY_G_REPORT](../tests/results/GREY_G_REPORT.md)。独立离线通过不代表每个未来环境都能登录或有生图额度。

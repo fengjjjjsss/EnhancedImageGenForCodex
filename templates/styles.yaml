@@ -1,0 +1,22 @@
+schema_version: 1
+id: ''
+name: ''
+version: 1.0.0
+references: []
+kind: style
+description: ''
+linework: ''
+coloring: ''
+lighting: ''
+palette: []
+proportions: ''
+detail_density: ''
+background: ''
+avoid: []
+use_cases: []
+output:
+  width: null
+  height: null
+  format: png
+  transparent_background: false
+status: pending

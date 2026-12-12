@@ -1,0 +1,19 @@
+schema_version: 1
+id: ''
+name: ''
+version: 1.0.0
+references: []
+kind: character
+appearance: ''
+face: ''
+hair:
+  style: ''
+  color: ''
+iris_color: ''
+proportions: ''
+clothing: []
+accessories: []
+palette: []
+immutable_traits: []
+mutable_traits: []
+default_style: null

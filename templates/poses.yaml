@@ -1,0 +1,57 @@
+schema_version: 1
+id: ''
+name: ''
+version: 1.0.0
+references: []
+kind: pose
+action: ''
+body_direction: ''
+head_direction: ''
+left_hand: ''
+right_hand: ''
+left_leg: ''
+right_leg: ''
+center_of_gravity: ''
+torso: ''
+camera: ''
+framing: ''
+strict_features: []
+status: pending
+views:
+- view_id: front
+  azimuth_degrees: 0
+  elevation_degrees: 0
+  roll_degrees: 0
+  framing: 完整全身与必要道具，留边不裁切
+  status: pending
+  references: []
+- view_id: three_quarter
+  azimuth_degrees: 45
+  elevation_degrees: 0
+  roll_degrees: 0
+  framing: 完整全身与必要道具，留边不裁切
+  status: pending
+  references: []
+- view_id: side
+  azimuth_degrees: 90
+  elevation_degrees: 0
+  roll_degrees: 0
+  framing: 完整全身与必要道具，留边不裁切
+  status: pending
+  references: []
+- view_id: back
+  azimuth_degrees: 180
+  elevation_degrees: 0
+  roll_degrees: 0
+  framing: 完整全身与必要道具，留边不裁切
+  status: pending
+  references: []
+default_view_id: front
+coordinate_convention: 姿势左右均指角色自身左右；方位角0度从正面观察，正角沿角色自身左侧绕行，90度为角色左侧，180度为背面。镜头仰角正值表示从上方观察，roll=0为不倾斜；默认正交或长焦弱透视。
+reference_requirements:
+- 无角色身份特征的中性成年3D素体
+- 无脸部五官、无发型、无角、无角色配色
+- 灰色哑光材质、无服装饰物（坐姿允许无装饰方凳，剑姿允许无装饰训练剑）
+- 完整可见头部、双手与双脚，避免裁切
+- 同一姿势的各视图使用同一肢体构型，只改变镜头
+- 原图来源、作者、许可和用户审核记录齐全后才可设为正式参考

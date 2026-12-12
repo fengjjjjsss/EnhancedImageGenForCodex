@@ -29,14 +29,8 @@ class ReferenceInputTests(unittest.TestCase):
         shutil.copytree(ROOT / 'templates', self.root / 'templates')
         (self.root / 'ImageGen').mkdir()
         shutil.copy2(ROOT / 'ImageGen/prompt_template.md', self.root / 'ImageGen/prompt_template.md')
-        for folder in ['characters', 'styles', 'poses']:
-            directory = self.root / 'assets' / folder
-            directory.mkdir(parents=True)
-            shutil.copytree(ROOT / 'assets' / folder / '_template', directory / '_template')
-            (directory / 'registry.yaml').write_text('schema_version: 1\nassets: []\n', encoding='utf-8')
-        structure = self.root / DIRECTORY
-        structure.mkdir(parents=True)
-        (structure / 'registry.yaml').write_text('schema_version: 1\nassets: []\n', encoding='utf-8')
+        from init_library import initialize
+        initialize(self.root)
         self.paths = {
             'subject': register(self.root, 'character', 'subject', 'Generic monster'),
             'style': register(self.root, 'style', 'style', 'Style'),
@@ -63,6 +57,27 @@ class ReferenceInputTests(unittest.TestCase):
 
     def build(self, **options):
         return build_bundle(self.root, 'subject', 'style', 'structure', 'Test request', **options)
+
+    def test_fresh_library_to_web_receipt(self):
+        from ChatGPTWeb.scripts import web_task
+        from init_library import initialize
+        initialize(self.root)
+        directory, _ = save_bundle(self.root, self.build())
+        vendor = Path('ChatGPTWeb/vendor/codex-with-chatimage/scripts/verify_image.py')
+        (self.root / vendor).parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / vendor, self.root / vendor)
+        task = web_task.prepare(directory / 'reference_bundle.json', 'first', root=self.root)
+        web_task.verify_task(task, self.root)
+        image = self.root / 'test.png'
+        Image.new('RGB', (12, 12), 'yellow').save(image)
+        web_task.collect(task, image, '01', task.parent / 'prompt.txt', root=self.root)
+        self.assertTrue((task.parent / 'turns/01.json').is_file())
+        catalog = self.root / 'Shared/assets/rigs/hero_body_types.yaml'
+        catalog.unlink()
+        initialize(self.root)
+        self.assertFalse(catalog.exists())
+        with self.assertRaises(ValueError):
+            web_task.verify_task(task, self.root)
 
     def test_three_roles_order_and_dimension_priority(self):
         bundle = self.build()

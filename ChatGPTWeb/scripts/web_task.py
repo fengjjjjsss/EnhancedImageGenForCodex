@@ -127,6 +127,19 @@ def hero_structure_audits(root, data, inputs):
         if structures and 'references' not in data and any(r['role'].lower() == 'subject' for r in inputs):
             raise ValueError('Bare subject and pose inputs require an explicit subject_id or registered path')
         return []
+    # A fresh installation supports ordinary three-reference bundles before
+    # any Hero rig is installed. Missing or partial production catalogs fail closed.
+    rig_path = within(root, hero_rig_library.CATALOG)
+    if (data.get('schema_version') == 2 and data.get('route') == 'imagegen'
+            and data.get('structure_mode') == 'image' and not scene
+            and not data.get('pose_control') and not data.get('pose_source')
+            and hero_rig_library.load_yaml(rig_path) == {
+                'schema_version': 1, 'mode': 'unbound', 'body_types': {}, 'subjects': {}}
+            and set(rig_path.parent.iterdir()) == {rig_path}):
+        from asset_lib import resolve_asset
+        for subject in subjects:
+            resolve_asset(root, 'character:' + subject)
+        return []
     heroes = subjects.intersection(hero_rig_library.load_catalog(root)['subjects'])
     if not heroes:
         return []

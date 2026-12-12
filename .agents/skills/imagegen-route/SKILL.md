@@ -1,11 +1,11 @@
 ---
 name: imagegen-route
-description: codex生图强化的纯 ImageGen 路线；参考图生成、局部编辑与非生成式辅助。禁止调用 ComfyUI。
+description: codex生图强化的纯 ImageGen 路线；参考图生成、局部编辑与非生成式辅助。只在明确选择内置工具时使用。
 ---
 
 # ImageGen 独立路线 I-V0.2／三维参考实验（质量验收仍有未通过项）
 
-仅 ImageGen 负责生成式操作。不得调用 ComfyUI 或加载扩散模型、LoRA、IP-Adapter、ControlNet；失败只记录，不跨路线回退。Python/Blender 仅作非生成式辅助。用户选择此 Skill 即选择 ImageGen。
+仅 ImageGen 负责生成式操作。不得加载扩散模型、LoRA、IP-Adapter、ControlNet；失败只记录，不跨路线回退。Python/Blender 仅作非生成式辅助。用户选择此 Skill 即选择 ImageGen。
 
 项目根为 `Path(SKILL.md).resolve().parents[3]`（含 assets、templates、scripts），即从 Skill 所在目录往上三级。执行命令时使用项目根为工作目录；Windows 优先 `.venv/Scripts/python.exe`。
 
