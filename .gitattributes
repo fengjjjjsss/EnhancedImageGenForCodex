@@ -1,0 +1,26 @@
+# Keep downloaded source-page snapshots intact; their original whitespace is evidence.
+assets/characters/velkhana/research/*.html -whitespace
+assets/characters/makoto_yuki/research/*.html -whitespace
+# Exact bytes participate in cached composition/source receipts.
+ImageGen/scripts/composition_scene.py text eol=lf
+ImageGen/scripts/render_composition_scene.py text eol=lf
+Shared/scripts/subject_rigs.py text eol=lf
+Shared/assets/rigs/*.yaml -text whitespace=cr-at-eol
+Shared/assets/rigs/library/*.blend binary
+Shared/assets/rigs/library/*.rig.json text eol=crlf
+Shared/assets/rigs/library/library_manifest.json text eol=lf
+Shared/assets/rigs/three_layer/**/*.blend binary
+Shared/assets/rigs/three_layer/**/*.json text eol=lf
+Shared/tests/results/hero_rig_library/*.json text eol=lf
+Shared/tests/results/three_layer/*.json text eol=lf
+ImageGen/tests/results/composition_workflow/**/*.json -text whitespace=cr-at-eol
+ImageGen/tests/results/composition_workflow/**/*.log -text whitespace=cr-at-eol
+
+# Pinned bytes used by the subject binding and FK adapter checks.
+assets/characters/*/profile.yaml text eol=crlf
+ImageGen/tests/experiments/humanoid_export/vendor/* text eol=lf
+Shared/assets/rigs/three_layer/catalog.yaml -text
+Shared/assets/rigs/external/dragon_source_catalog.yaml -text
+ChatGPTWeb/vendor/codex-with-chatimage/** text eol=lf
+ChatGPTWeb/vendor/codex-with-chatimage/LICENSE text eol=crlf
+ChatGPTWeb/vendor/codex-with-chatimage/agents/openai.yaml whitespace=-blank-at-eof

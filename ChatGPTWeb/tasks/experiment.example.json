@@ -1,0 +1,15 @@
+{
+  "session_mode": "ephemeral",
+  "groups": [
+    {
+      "run": "comparison_a",
+      "prepared": "ImageGen/outputs/drafts/REPLACE_A/reference_bundle.json",
+      "session_mode": "ephemeral"
+    },
+    {
+      "run": "character_variants",
+      "prepared": "ImageGen/outputs/drafts/REPLACE_B/reference_bundle.json",
+      "session_mode": "batch"
+    }
+  ]
+}

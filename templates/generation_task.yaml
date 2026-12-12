@@ -1,0 +1,21 @@
+schema_version: 1
+request: ''
+intent: generate
+character_id: null
+style_id: null
+pose_id: null
+asset_versions: {}
+composition: ''
+camera: ''
+purpose: ''
+edit_target: null
+preserve: []
+allow_changes: []
+avoid: []
+output:
+  count: 1
+  width: null
+  height: null
+  format: png
+  transparent_background: false
+references: []

@@ -1,0 +1,8 @@
+interface:
+  display_name: "Codex with ChatImage"
+  short_description: "Generate and edit ChatGPT images from Codex Desktop"
+  brand_color: "#0F766E"
+  default_prompt: "Use $codex-with-chatimage to generate an image in ChatGPT, download the original, and verify it locally."
+policy:
+  allow_implicit_invocation: true
+

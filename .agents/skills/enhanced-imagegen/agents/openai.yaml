@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目完整绘图工作流"
+  short_description: "Codex完成主体检索、建模、骨架姿势和构图，交ChatGPT网页渲染并回收原图"
+  default_prompt: "使用 $enhanced-imagegen 启动本项目完整绘图流程，由Codex准备结构，ChatGPT网页完成最终渲染并保存原图。"

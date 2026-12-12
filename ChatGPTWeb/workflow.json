@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "default_route": "chatgpt_web",
+  "browser_skill": "chatgpt-imagegen",
+  "session_management": {
+    "modes": ["batch", "ephemeral"],
+    "default_mode": "batch",
+    "experiment_default_mode": "ephemeral",
+    "batch": "Reuse one or a few project-created registered drawing conversations; split only when context is too long or interferes with results. Do not auto-delete.",
+    "ephemeral": "Create and register a new conversation; auto-delete that exact conversation only after all requested turns, prompts, actual references, originals, collection receipts, web evidence and verification results are archived locally and reverified. Keep the conversation on any failure.",
+    "managed_scope": "Only drawing conversations created and registered by this project; never ordinary user chats.",
+    "deletion_scope": "Only project-created, registered ephemeral conversations; task mode alone is insufficient proof.",
+    "local_registry": "ChatGPTWeb/outputs/conversations.json",
+    "persistence": "local_archive",
+    "rules": "ChatGPTWeb/docs/SESSION_MODES.md"
+  },
+  "requested_renderer_label": "ImageGen2.6",
+  "renderer_version_verification": "Record only what the normal web UI exposes; requested label is not verified model identity.",
+  "responsibilities": {
+    "codex": [
+      "brief",
+      "hero_style_pose_composition_selection",
+      "modeling",
+      "rig_and_fk_pose",
+      "camera_and_layout",
+      "reference_export",
+      "prompt_assembly",
+      "visual_review",
+      "local_collection"
+    ],
+    "chatgpt_web": [
+      "reference_conditioned_final_image",
+      "same_conversation_visual_edit"
+    ]
+  },
+  "structural_revision": "Codex revises source scene and exports a new validated reference bundle before the next web rendering.",
+  "appearance_revision": "For small detail edits, use built-in image_gen directly; preserve source and save a new candidate with prompt/input/engine record. For broader appearance revisions, choose workflow by task scope.",
+  "generation_quality_gate": {
+    "required": true,
+    "contract_path": "ChatGPTWeb/assets/hero_generation_contracts.yaml",
+    "resolver": "ChatGPTWeb/scripts/generation_contract.py",
+    "neutral_skeleton_rule": "A neutral skeleton constrains bone length, chain topology and appendage count only. It is not a shot-specific pose lock; record pose_control=text_only_neutral_skeleton when no pose-specific structure reference exists.",
+    "pose_chain_coverage_rule": "High-risk dragon spine and neck actions must explicitly pose the complete target chain. Fatalis requires 7 spine bones plus 8 neck bones; Mizutsune requires 10 spine bones plus 8 neck bones. Missing segments or excessive joint/total turn angles fail instantiation.",
+    "body_envelope_rule": "High-risk dragon structure references must include a translucent body and head envelope alongside the colored skeleton. The envelope is a visual reference, not ControlNet.",
+    "rear_reference_rule": "When rear clothing, cape splits or turning silhouettes matter, upload an isolated back-view crop as a separate image. Never re-upload the three-column turnaround board.",
+    "costume_expansion_rule": "Wind may move existing garment panels but cannot add layers, panels, streamers, area or independent floating pieces.",
+    "hand_rule": "For humanoids, check each complete hand for exactly five fingers and one thumb; high-motion hands require regional review on the collected original.",
+    "feedback_rule": "User-reported per-image drift is added to the subject contract and automatically injected into later prompt and review profiles; it remains unresolved until visually revalidated.",
+    "rules": "ChatGPTWeb/docs/STRUCTURE_AND_ANATOMY_QA.md"
+  },
+  "automatic_backend_fallback": false,
+  "default_review_status": "Needs Review",
+  "hero_registration_deliverables": {
+    "required_character_views": [
+      "front",
+      "left_90_degree_side",
+      "back_180_degree"
+    ],
+    "views_scope": "actual clean full-body turnaround in the same outfit, form and proportions",
+    "weapon_rule": "if the character has a persistent weapon, Arts unit or Evoker, require a character-bound weapon reference",
+    "weapon_registration": "attached_to_character_only_no_standalone_weapon_asset_id",
+    "no_weapon_rule": "record weapon_not_applicable with supporting rationale",
+    "review_status_before_user_approval": "candidate / Needs Review",
+    "approval_scope": "character views and weapon reference are approved independently",
+    "rules": "docs/CHARACTER_REGISTRATION_REFERENCE.md"
+  },
+  "task_routing": {
+    "large_or_structural_change": "full_codex_structure_and_chatgpt_web_workflow",
+    "small_detail_edit": "direct_builtin_image_gen_edit_with_source_and_necessary_references",
+    "basis": "explicit_user_instruction_2026-12-10",
+    "full_workflow_required_for_every_edit": false
+  }
+}

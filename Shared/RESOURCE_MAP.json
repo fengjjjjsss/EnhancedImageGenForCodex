@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "relative_to": "project_root",
+  "canonical": {
+    "subjects": "assets/characters",
+    "styles": "assets/styles",
+    "poses": "assets/poses",
+    "compositions": "Shared/assets/compositions",
+    "environments": "Shared/assets/environments",
+    "blender": "Shared/assets/blender",
+    "rig_library": "Shared/assets/rigs/library",
+    "three_layer_rigs": "Shared/assets/rigs/three_layer",
+    "external_dragon_sources": "Shared/assets/rigs/external",
+    "external_hero_dragons": "Shared/assets/rigs/external_hero_dragons",
+    "task_schema": "templates/generation_record.yaml",
+    "task_template": "templates/generation_task.yaml",
+    "asset_spec": "docs/ASSET_SPEC.md",
+    "structures": "Shared/assets/structures"
+  },
+  "reason": "Keep existing project-relative asset and record links stable; each resource has one canonical location."
+}

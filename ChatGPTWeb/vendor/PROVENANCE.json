@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/mazhouyi0-hub/codex-with-chatimage",
+  "commit": "5ae10fa89e7769a769d946ce6eef497678fddfdd",
+  "installed_path": "skill",
+  "license": "MIT",
+  "acquired_date": "2026-12-10",
+  "installation": "skill-installer --ref pinned_commit --dest ChatGPTWeb/vendor --name codex-with-chatimage; LICENSE copied from same commit",
+  "scope": "Project-local. No global config or skills changed. Upstream skill and verifier unmodified; project browser compatibility instructions are in chatgpt-web-route.",
+  "files_sha256": {
+    "LICENSE": "594945c134b79d7ba6b980d90f4bd032313498451f742b0970ed0da17f9265bb",
+    "SKILL.md": "4ebc04a65cd742b8371d880585bc4f53e464c7da4f8680239cf92207891e3eed",
+    "agents/openai.yaml": "b6ef6186281b2289c7b8ac08ca7d7331742c43a3bbfbb032b8f9944838f884cf",
+    "scripts/verify_image.py": "0a527741322e721668155603d49e94591041f5859f8bb0012bd3252c7502337b"
+  }
+}

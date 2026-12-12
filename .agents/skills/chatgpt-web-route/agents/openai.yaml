@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目网页渲染完整流程"
+  short_description: "复用Hero、Style、Pose、Composition，由Codex准备结构后交网页生成并回收"
+  default_prompt: "使用 $chatgpt-web-route 从本项目资产与结构准备开始，完成网页生图、原图下载和本地回收。"
