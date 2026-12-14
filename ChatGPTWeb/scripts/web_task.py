@@ -332,7 +332,7 @@ def inspect_download(path, root):
     return result
 
 
-def collect(task_path, image, turn, prompt, parent=None, *, root=ROOT):
+def collect(task_path, image, turn, prompt, parent=None, *, root=ROOT, batch_upload=None):
     root = root.resolve()
     task_path, task = verify_task(task_path, root)
     turn = safe_id(turn)
@@ -383,6 +383,8 @@ def collect(task_path, image, turn, prompt, parent=None, *, root=ROOT):
                 'sent_prompt': {'path': relative(root, sent_path), 'sha256': sha(sent_path)},
                 'original': {**info, 'path': relative(root, original)},
             }
+            if batch_upload is not None:
+                manifest['batch_upload'] = batch_upload
             audits = task.get('source_metadata', {}).get('hero_structure_audits', [])
             if audits:
                 from postprocess import build_model_review

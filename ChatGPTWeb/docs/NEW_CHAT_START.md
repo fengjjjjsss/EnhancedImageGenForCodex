@@ -1,5 +1,9 @@
 # 全新对话启动约定
 
+多张独立镜头默认使用[低成本批处理](BATCH.md)。每个登记聊天首镜全量，目视核验后 collect 记录 verified_anchor 和实际 uploaded_numbers，后续 handoff --cards 自动沿用同聊一致角色参考。结构图逐镜上传。注册、强制背面裁片、漂移或上下文不明时用 --full。恢复先查 status 和网页，再取 packet，禁止自动重发。
+
+多镜头已有场景优先用 [Blender 批量导出](BLENDER_BATCH.md)。按[首镜核验规则](BATCH.md#减少同聊上传)先试一镜，稳定后每组串行推进，使用小预览与局部裁片审核。
+
 适用于附着本项目目录的新 Codex 对话。三个入口 `$enhanced-imagegen`、`$chatgpt-web-route`、`$chatgpt-imagegen` 都启动下述完整流程，而不依赖旧对话记忆。原生 `$imagegen-route` 保留为显式后端选择；“ImageGen2.6 / Chat 中 ImageGen”指网页路线，不等同于“Codex 内置”。
 
 新安装若只有初始化的空骨架目录，按根目录 README 的普通三参考流程运行。下列专属骨架清单、预设和历史数量仅适用于已装对应本地库的工作区。
@@ -44,7 +48,7 @@
 | 准备校验 | 既有 prepare-daily / prepare-composition / prepare-scene 的新任务与 validate 通过；本机缓存可复用，不能复用失效哈希 |
 | 网页交接 | web_task.py prepare 生成新的本路线 run，保留输入图号/职责/哈希和工作流快照；查看实际输入，不以路径文字冒充附件 |
 | 浏览器启动 | 通过本对话实际可用的公开浏览器工具获取浏览器/标签页；按工具首次调用约定初始化。复用正常登录会话和“绘图工程 ChatGPT Imagegen”项目。按 [会话模式](SESSION_MODES.md) 执行：默认 batch，优先复用本工程创建并登记的绘图对话；对照实验、一次性测试和临时独立任务用 ephemeral，新建并登记。无法访问旧 tab 时从本地登记的确切 URL 恢复，不猜前次内部 ID |
-| 生成 | 按图号实际上传，确认全部完成再发完整prompt；记录确切文本和实际会话定位。网页版本未公开显示则记录未核实。生成时不重复提交 |
+| 生成 | 批处理按 packet，其余按图号实际上传，确认全部完成再发完整prompt；记录确切文本和实际会话定位。网页版本未公开显示则记录未核实。生成时不重复提交 |
 | 下载与回收 | 确认本轮assistant最终图片及完成状态；用公开pageAssets/downloadMedia/可见下载按钮下载；collect写入原始文件、真实格式/尺寸/SHA256、prompt、引用和父轮回执。ephemeral 仅在全部提示词、参考图、原图、回收凭据和校验结果本地保存并复核成功后自动删除登记的确切对话；任何失败保留现场。batch 不自动删除 |
 | 视觉审核与验收 | Codex 按结构质量门逐张审查原图，记录区域、证据与结论；视觉通过图交用户最终验收，严重结构错误图作废 |
 

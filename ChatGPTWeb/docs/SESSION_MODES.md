@@ -9,7 +9,7 @@
 
 ## 最小登记与删除边界
 
-只管理本工程创建并登记的绘图对话，不操作用户其他普通聊天。登记放在本地 `ChatGPTWeb/outputs/conversations.json`：一个简单列表，记录 `conversation_url`、`created_by_project: true`、`session_mode`、关联 `runs` 和创建时间；删除后在同一条记录补充删除时间和页面确认凭据。历史未登记、来源不明或仅名称相似的对话不得自动纳管或删除。通过已登记 URL 恢复 `batch`，无需遍历用户普通聊天；不存在可用登记时新建并立即登记。
+只管理本工程创建并登记的绘图对话，不操作用户其他普通聊天。登记放在本地 `ChatGPTWeb/outputs/conversations.json`：顶层为对象，初始内容为 `{"conversations":[]}`。在 conversations 数组中追加记录，保留既有条目。每条记录包含 `conversation_url`、`created_by_project: true`、`session_mode`、关联 `runs` 和创建时间；删除后在同一条记录补充删除时间和页面确认凭据。历史未登记、来源不明或仅名称相似的对话不得自动纳管或删除。通过已登记 URL 恢复 `batch`，无需遍历用户普通聊天；不存在可用登记时新建并立即登记。
 
 删除前必须逐项确认：
 

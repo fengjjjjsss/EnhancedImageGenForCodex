@@ -2,6 +2,25 @@
   "schema_version": 1,
   "default_route": "chatgpt_web",
   "browser_skill": "chatgpt-imagegen",
+  "batch_handoff": {
+    "scope": "independent shots in batch sessions",
+    "entry": "ChatGPTWeb/scripts/web_batch.py",
+    "guide": "ChatGPTWeb/docs/BATCH.md",
+    "resume": "Check status and reconcile outstanding handoffs with the registered chat before sending.",
+    "preserve_full_prompt_and_attachments": true,
+    "attachment_policy": {
+      "default": "verified_same_chat_reuse",
+      "first_turn": "Upload all. After checking original attachment order and visual identity, collect with uploaded_numbers and verified_anchor=true.",
+      "force_full": "handoff --full for registration, required rear crops, drift or uncertain context",
+      "operator_output": "handoff --cards or packet --cards",
+      "cost_monitor": "ChatGPTWeb/scripts/batch_cost.py",
+      "target_account_points_per_20_images": 20,
+      "verified_same_chat": "Automatically reuse matching subject references from the latest reviewed full handoff in this batch and chat. Send all other inputs. Confirm uploaded_numbers at collection.",
+      "on_drift": "Stop reuse and make a fresh full handoff for subsequent shots. Never auto-resubmit."
+    },
+    "blender_batch": "Shared/scripts/export_blender_batch.py",
+    "blender_guide": "ChatGPTWeb/docs/BLENDER_BATCH.md"
+  },
   "session_management": {
     "modes": ["batch", "ephemeral"],
     "default_mode": "batch",

@@ -1,5 +1,7 @@
 # EnhancedImageGenForCodex
 
+多张独立镜头默认使用[低成本批处理](ChatGPTWeb/docs/BATCH.md)。每个登记聊天首镜全量，目视核验后 collect 记录 verified_anchor 和实际 uploaded_numbers，后续 handoff --cards 自动沿用同聊一致角色参考。结构图逐镜上传。注册、强制背面裁片、漂移或上下文不明时用 --full。恢复先查 status 和网页，再取 packet，禁止自动重发。
+
 一个让 Codex 复用角色、画风、姿势和构图的 ImageGen Skill。**默认由 ChatGPT 网页完成最终渲染**。你可以直接在 Codex 对话中交代需求，或按下方命令逐步检查每个阶段。
 
 ## 工作流程

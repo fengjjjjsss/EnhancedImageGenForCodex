@@ -21,7 +21,9 @@ Codex 必须先检索共享主体、画风、动作和兼容骨架，按需实�
 
 本环境浏览器入口是 `mcp__cua_repl`。以该工具返回的当前浏览器文档为准，等价替代上游旧 `control-in-app-browser` 技能名；禁止猜测过期 API。仅在受控 in-app browser 中操作正常 ChatGPT 页面；缺上传或原图下载能力则保存阻塞记录。用户自行完成登录、验证码与账号操作，不读取凭据或浏览器存储，不使用后台接口、CDP 绕过或付费 API，不关闭安全保护，不自动换后端。
 
-复用 Shared 资产规范和既有 reference_inputs 准备器（只 prepare/validate，不生成）。将现有 reference_bundle.json 交给 ChatGPTWeb/scripts/web_task.py prepare。Hero/Style/Pose/Composition 的职责、图号、版本和候选状态保持原样，不能把提示词中的路径当附件。逐张检查实际图片，经文件选择器按图号上传，确认全部附件完成后提交。网页可能转换图片编码，记录源哈希不等于服务端字节哈希。骨架只是视觉参考，上传成功不证明姿势精确控制。
+多张独立镜头默认使用[低成本批处理](../../../ChatGPTWeb/docs/BATCH.md)。每个登记聊天首镜全量，目视核验后 collect 记录 verified_anchor 和实际 uploaded_numbers，后续 handoff --cards 自动沿用同聊一致角色参考。结构图逐镜上传。注册、强制背面裁片、漂移或上下文不明时用 --full。恢复先查 status 和网页，再取 packet，禁止自动重发。
+
+单镜复用 Shared 资产规范和既有 reference_inputs 准备器（只 prepare/validate，不生成）。将现有 reference_bundle.json 交给 ChatGPTWeb/scripts/web_task.py prepare。Hero/Style/Pose/Composition 的职责、图号、版本和候选状态保持原样，不能把提示词中的路径当附件。逐张检查实际图片，经文件选择器按图号上传，确认全部附件完成后提交。网页可能转换图片编码，记录源哈希不等于服务端字节哈希。骨架只是视觉参考，上传成功不证明姿势精确控制。
 
 图片审核同样受 DeepSeek 请求体约束：不得在 `exec`/code mode 中用 `view_image(...)+image(...)` 回传原图；先用 `Shared/scripts/postprocess.py review` 生成不超过 350 KB 的 JPEG 审核预览，再直接查看预览。每个模型回合默认最多 2 张，细节检查先裁小范围。发生 413 时保留 manifest 并新开对话，不重复发送大请求。
 
